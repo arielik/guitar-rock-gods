@@ -1,5 +1,7 @@
 /** Camera picture, flames and the straightened-neck magnifier, on the graphics card. */
+import type { Eyes } from '../vision/face';
 import type { Mat3 } from '../vision/geometry';
+import { edgeOf, MAX_SPARKS, Sparks, SPARK_FLOATS } from './sparks';
 
 const VERTEX = `#version 300 es
 out vec2 uv;
@@ -18,9 +20,26 @@ float noise(vec2 p) {
 }
 float fbm(vec2 p) { return 0.5 * noise(p) + 0.3 * noise(p * 2.1 + 7.0) + 0.2 * noise(p * 4.3 + 13.0); }`;
 
+const LINE = `
+float toLine(vec2 p, vec2 a, vec2 b) {
+  p.x *= aspect; a.x *= aspect; b.x *= aspect;
+  vec2 ab = b - a;
+  float t = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-5), 0.0, 1.0);
+  return length(p - a - ab * t);
+}`;
+
+/** Distance to an eye: 0 in its middle, 1 on its rim. An eye is a flat oval along the line between the two. */
+const EYE = `
+uniform vec4 eyes;       // both centres on the screen, y up
+uniform vec4 eyeShape;   // half length, half height (screen heights), then the direction of the line
+float toEye(vec2 p, vec2 eye) {
+  vec2 d = (p - eye) * vec2(aspect, 1.0);
+  return length(vec2(dot(d, eyeShape.zw), dot(d, vec2(-eyeShape.w, eyeShape.z))) / max(eyeShape.xy, 1e-4));
+}`;
+
 /**
  * Flames as moving heat. Each step carries the old heat upwards with some turbulence, cools it,
- * and adds new heat along the player's outline (red channel) and the guitar neck (green channel).
+ * and adds new heat along the player's outline (red channel), the guitar neck (green) and the eyes (blue).
  */
 const HEAT = `#version 300 es
 precision highp float;
@@ -28,11 +47,13 @@ in vec2 uv;
 out vec4 color;
 uniform sampler2D old;
 uniform sampler2D mask;
-uniform float time, warm, cold, aspect, hasMask;
+uniform float time, warm, cold, burn, aspect, hasMask;
 uniform vec4 fit;    // screen to picture
 uniform vec4 neck;   // ends of the neck, y up
 uniform vec4 box;    // drawn neck when there is no camera
 ${NOISE}
+${LINE}
+${EYE}
 float outline(vec2 p) {
   if (hasMask > 0.5) {
     p = p * fit.xy + fit.zw;
@@ -47,12 +68,6 @@ float outline(vec2 p) {
   float d = max(q.x * aspect, q.y);
   return smoothstep(0.012, 0.0, abs(d));
 }
-float toLine(vec2 p, vec2 a, vec2 b) {
-  p.x *= aspect; a.x *= aspect; b.x *= aspect;
-  vec2 ab = b - a;
-  float t = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-5), 0.0, 1.0);
-  return length(p - a - ab * t);
-}
 void main() {
   float n = fbm(vec2(uv.x * aspect * 5.0, uv.y * 5.0 - time * 1.5));
   float w = noise(vec2(uv.x * aspect * 13.0 + 3.0, uv.y * 11.0 - time * 2.6));
@@ -66,7 +81,15 @@ void main() {
   float a = outline(uv) * warm * (0.45 + 0.75 * flicker);
   float line = toLine(uv, neck.xy, neck.zw);
   float b = cold * smoothstep(0.034, 0.016, abs(line - 0.026)) * (0.35 + 0.8 * flicker) * step(0.001, dot(neck, neck));
-  color = vec4(clamp(max(heat, vec2(a, b)), 0.0, 1.0), 0.0, 1.0);
+  // The fire of the eyes runs outwards, over the temples, and then up.
+  vec2 side = (uv - 0.5 * (eyes.xy + eyes.zw)) * vec2(aspect, 1.0) / max(eyeShape.x, 1e-4);
+  vec2 wind = vec2(clamp(side.x * 0.5, -1.0, 1.0) * 0.0058 / aspect, 0.0008 + 0.0034 * w);
+  vec2 back = uv - wind - vec2(0.0, (n - 0.5) * 0.007);
+  float e = texture(old, back).b * 0.7 + 0.15 * (texture(old, back + vec2(0.0, d.y)).b + texture(old, back - vec2(0.0, d.y)).b);
+  e -= 0.012 + 0.075 * w * w + 0.03 * smoothstep(0.5, 0.3, n) + (1.0 - burn) * 0.05;
+  float rim = min(toEye(uv, eyes.xy), toEye(uv, eyes.zw));
+  e = max(e, burn * smoothstep(1.35, 0.7, rim) * (0.72 + 0.4 * flicker));
+  color = vec4(clamp(vec3(max(heat, vec2(a, b)), e), 0.0, 1.0), 1.0);
 }`;
 
 const MAIN = `#version 300 es
@@ -76,11 +99,14 @@ out vec4 color;
 uniform sampler2D video;
 uniform sampler2D mask;
 uniform sampler2D heat;
-uniform float hasVideo, hasMask, time, dim, aspect;
+uniform float hasVideo, hasMask, time, dim, aspect, burn, power;
 uniform vec4 fit;        // picture = screen * fit.xy + fit.zw, already mirrored
 uniform vec4 lens;       // centre and radius in shares of the height, w: opacity
 uniform mat3 toVideo;    // lens to picture
+uniform vec4 neck;       // ends of the neck, y up
 ${NOISE}
+${LINE}
+${EYE}
 vec3 fire(float h) {
   vec3 c = mix(vec3(0.0), vec3(0.75, 0.09, 0.01), smoothstep(0.02, 0.3, h));
   c = mix(c, vec3(1.0, 0.46, 0.05), smoothstep(0.25, 0.55, h));
@@ -91,7 +117,7 @@ vec3 ice(float h) { return mix(vec3(0.0), vec3(0.03, 0.42, 0.95), smoothstep(0.0
 void main() {
   vec2 p = uv * fit.xy + fit.zw;
   vec3 c;
-  vec2 h = texture(heat, uv).rg;
+  vec3 h = texture(heat, uv).rgb;
   if (hasVideo > 0.5) {
     c = texture(video, vec2(p.x, 1.0 - p.y)).rgb;
     float g = dot(c, vec3(0.3, 0.6, 0.1));
@@ -111,6 +137,20 @@ void main() {
   c = mix(c, c * 0.45, smoothstep(0.15, 0.7, h.r) * (1.0 - person));
   c += f * (1.0 - 0.88 * person);
   c += ice(h.g) * 0.62 * (1.0 - 0.8 * h.r);
+  if (burn > 0.0) {
+    // Embers on the clothes: below the face and away from the guitar.
+    float chin = 0.5 * (eyes.y + eyes.w) - eyeShape.y * 15.0;
+    float cloth = person * smoothstep(chin, chin - 0.06, uv.y) * smoothstep(0.10, 0.22, toLine(uv, neck.xy, neck.zw));
+    vec2 q = vec2(uv.x * aspect * 5.5, uv.y * 3.2 - time * 0.35);
+    float ember = smoothstep(0.52, 0.8, fbm(q + 0.8 * noise(q * 1.7 - time * 0.5)));
+    c += fire(0.58 * ember * cloth * burn) * 0.6;
+    float d = min(toEye(uv, eyes.xy), toEye(uv, eyes.zw));
+    c += vec3(1.0, 0.36, 0.05) * burn * (0.30 * exp(-d * 0.55) + 0.10 * exp(-d * 0.2));
+    vec3 e = fire(h.b);
+    c = mix(c, e, smoothstep(0.08, 0.45, h.b));
+    float beat = 0.92 + 0.08 * sin(time * 23.0);
+    c = mix(c, vec3(1.0, 0.97, 0.82), burn * beat * smoothstep(1.0, 0.62, d));
+  }
 
   vec2 q = vec2(uv.x * aspect, uv.y) - lens.xy;
   float d = length(q) / max(lens.z, 1e-4);
@@ -126,6 +166,44 @@ void main() {
   color = vec4(c, 1.0);
 }`;
 
+/** One glowing streak per spark, stretched along its way. */
+const SPARK_VERTEX = `#version 300 es
+layout(location = 0) in vec4 body;
+layout(location = 1) in vec3 way;
+uniform float aspect;
+out vec2 at;
+out float light;
+out float across;
+void main() {
+  at = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0 - 1.0;
+  // Room around the core for its glow.
+  vec2 p = body.xy + way.xy * at.x * (body.z + 2.0 * body.w) + vec2(-way.y, way.x) * at.y * 3.0 * body.w;
+  light = way.z;
+  across = p.x / aspect;
+  gl_Position = vec4(p.x / aspect * 2.0 - 1.0, p.y * 2.0 - 1.0, 0.0, 1.0);
+}`;
+const SPARK = `#version 300 es
+precision highp float;
+in vec2 at;
+in float light;
+in float across;
+out vec4 color;
+uniform float dim;
+void main() {
+  float d = length(at);
+  float core = smoothstep(0.55, 0.15, d);
+  float glow = pow(max(0.0, 1.0 - d), 2.0);
+  // Dimmer over the panels, where there is something to read.
+  float k = light * (1.0 - 0.8 * dim * smoothstep(0.4, 0.15, across));
+  color = vec4((vec3(1.0, 0.72, 0.3) * core + vec3(1.0, 0.3, 0.04) * glow * 0.8) * k, 1.0);
+}`;
+
+interface EyeUniforms {
+  centres: number[];
+  shape: number[];
+  burn: number;
+}
+
 export interface GlFrame {
   time: number;
   video: HTMLVideoElement | null;
@@ -133,6 +211,9 @@ export interface GlFrame {
   mirrored: boolean;
   /** 0 to 1. */
   heat: number;
+  /** The last stretch of a streak, 0 to 1: sparks, embers and the eyes. */
+  power: number;
+  eyes: (Eyes & { presence: number }) | null;
   /** Darkening behind the panels, 0 to 1. */
   dim: number;
   /** Two ends of the neck in picture shares, y down. */
@@ -153,6 +234,12 @@ export class GlStage {
   private readonly gl: WebGL2RenderingContext;
   private readonly heatProgram: WebGLProgram;
   private readonly mainProgram: WebGLProgram;
+  private readonly sparkProgram: WebGLProgram;
+  private readonly plain: WebGLVertexArrayObject;
+  private readonly sparkArray: WebGLVertexArrayObject;
+  private readonly sparkBuffer: WebGLBuffer;
+  private readonly sparks = new Sparks();
+  private lastFrame = 0;
   private readonly uniforms = new Map<string, WebGLUniformLocation | null>();
   private readonly videoTexture: WebGLTexture;
   private readonly maskTexture: WebGLTexture;
@@ -164,9 +251,23 @@ export class GlStage {
 
   private constructor(gl: WebGL2RenderingContext) {
     this.gl = gl;
-    gl.bindVertexArray(gl.createVertexArray());
+    this.plain = gl.createVertexArray();
+    gl.bindVertexArray(this.plain);
     this.heatProgram = this.link(HEAT);
     this.mainProgram = this.link(MAIN);
+    this.sparkProgram = this.link(SPARK, SPARK_VERTEX);
+    this.sparkArray = gl.createVertexArray();
+    this.sparkBuffer = gl.createBuffer();
+    gl.bindVertexArray(this.sparkArray);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.sparkBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, MAX_SPARKS * SPARK_FLOATS * 4, gl.DYNAMIC_DRAW);
+    for (const [at, size, offset] of [[0, 4, 0], [1, 3, 4]]) {
+      gl.enableVertexAttribArray(at);
+      gl.vertexAttribPointer(at, size, gl.FLOAT, false, SPARK_FLOATS * 4, offset * 4);
+      gl.vertexAttribDivisor(at, 1);
+    }
+    gl.bindVertexArray(this.plain);
+    gl.blendFunc(gl.ONE, gl.ONE);
     this.videoTexture = this.texture();
     this.maskTexture = this.texture();
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array([0]));
@@ -193,10 +294,10 @@ export class GlStage {
     }
   }
 
-  private link(fragment: string): WebGLProgram {
+  private link(fragment: string, vertex = VERTEX): WebGLProgram {
     const { gl } = this;
     const program = gl.createProgram();
-    for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, fragment]] as const) {
+    for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
       const shader = gl.createShader(type)!;
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
@@ -217,7 +318,7 @@ export class GlStage {
   }
 
   private at(program: WebGLProgram, name: string): WebGLUniformLocation | null {
-    const key = `${program === this.heatProgram ? 'h' : 'm'}${name}`;
+    const key = `${program === this.heatProgram ? 'h' : program === this.mainProgram ? 'm' : 's'}${name}`;
     if (!this.uniforms.has(key)) this.uniforms.set(key, this.gl.getUniformLocation(program, name));
     return this.uniforms.get(key)!;
   }
@@ -255,6 +356,8 @@ export class GlStage {
     // The heat moves at a fixed pace, whatever the frame rate.
     this.steps = Math.min(3, this.steps + (f.time - this.lastStep) * 60);
     this.lastStep = f.time;
+    const toScreen = (x: number, y: number): [number, number] => [(x - ox) / sx, (1 - y - oy) / fit.h];
+    const eyes = live && f.eyes ? this.shapeEyes(f.eyes, f.power, aspect, fit.h, toScreen) : null;
     gl.useProgram(this.heatProgram);
     const h = this.heatProgram;
     gl.viewport(0, 0, HEAT_W, HEAT_H);
@@ -264,9 +367,9 @@ export class GlStage {
     gl.uniform1f(this.at(h, 'aspect'), aspect);
     gl.uniform1f(this.at(h, 'hasMask'), hasMask ? 1 : 0);
     gl.uniform4f(this.at(h, 'fit'), sx, fit.h, ox, oy);
-    const toScreen = (x: number, y: number) => [(x - ox) / sx, (1 - y - oy) / fit.h];
     const line = f.neckLine ? [...toScreen(f.neckLine[0], f.neckLine[1]), ...toScreen(f.neckLine[2], f.neckLine[3])] : [0, 0, 0, 0];
     gl.uniform4fv(this.at(h, 'neck'), line);
+    this.placeEyes(h, eyes);
     gl.uniform4f(this.at(h, 'box'), f.box[0], 1 - f.box[3], f.box[2], 1 - f.box[1]);
     this.bind(h, 'mask', 1, this.maskTexture);
     while (this.steps >= 1) {
@@ -292,10 +395,56 @@ export class GlStage {
     gl.uniform1f(this.at(m, 'dim'), f.dim);
     gl.uniform1f(this.at(m, 'aspect'), aspect);
     gl.uniform4f(this.at(m, 'fit'), sx, fit.h, ox, oy);
+    gl.uniform1f(this.at(m, 'power'), f.power);
+    gl.uniform4fv(this.at(m, 'neck'), line);
+    this.placeEyes(m, eyes);
     const l = live ? f.lens : null;
     gl.uniform4f(this.at(m, 'lens'), l ? l.x / height : 0, l ? 1 - l.y / height : 0, l ? l.r / height : 0, l ? l.opacity : 0);
     if (l) gl.uniformMatrix3fv(this.at(m, 'toVideo'), true, l.toVideo);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    const box = f.box;
+    this.sparks.step(Math.min(0.1, f.time - this.lastFrame), f.power, () => {
+      let at: [number, number] | null = [box[0] + Math.random() * (box[2] - box[0]), 1 - box[1]];
+      if (hasMask) {
+        const p = edgeOf(f.mask!);
+        at = p && toScreen(p.x, p.y);
+      }
+      return at && { x: at[0] * aspect, y: at[1] };
+    });
+    this.lastFrame = f.time;
+    if (!this.sparks.count) return;
+    const s = this.sparkProgram;
+    gl.useProgram(s);
+    gl.uniform1f(this.at(s, 'aspect'), aspect);
+    gl.uniform1f(this.at(s, 'dim'), live ? f.dim : 0);
+    gl.bindVertexArray(this.sparkArray);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.sparkBuffer);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.sparks.data, 0, this.sparks.count * SPARK_FLOATS);
+    gl.enable(gl.BLEND);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.sparks.count);
+    gl.disable(gl.BLEND);
+    gl.bindVertexArray(this.plain);
+  }
+
+  /** From the picture to the screen: both centres, the size of the ovals and how strongly they burn. */
+  private shapeEyes(e: Eyes & { presence: number }, power: number, aspect: number, fitH: number, toScreen: (x: number, y: number) => [number, number]): EyeUniforms {
+    const p = [toScreen(e.a.x, e.a.y), toScreen(e.b.x, e.b.y)].sort((a, b) => a[0] - b[0]);
+    const dx = (p[1][0] - p[0][0]) * aspect;
+    const dy = p[1][1] - p[0][1];
+    const apart = Math.hypot(dx, dy);
+    const size = e.size / fitH;
+    // Seen from the side the eyes come together and look narrower.
+    const long = Math.max(0.1 * size, Math.min(0.17 * size, apart * 0.4));
+    const flat = apart < 0.12 * size;
+    return { centres: [...p[0], ...p[1]], shape: [long, 0.075 * size, flat ? 1 : dx / apart, flat ? 0 : dy / apart], burn: power * e.presence };
+  }
+
+  private placeEyes(program: WebGLProgram, e: EyeUniforms | null): void {
+    const { gl } = this;
+    gl.uniform4fv(this.at(program, 'eyes'), e?.centres ?? [-9, -9, -9, -9]);
+    gl.uniform4fv(this.at(program, 'eyeShape'), e?.shape ?? [0.01, 0.01, 1, 0]);
+    gl.uniform1f(this.at(program, 'burn'), e?.burn ?? 0);
   }
 
   dispose(): void {

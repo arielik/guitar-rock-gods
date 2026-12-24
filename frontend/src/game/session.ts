@@ -11,6 +11,7 @@ import { beatsPerBar, has, midiOf, type Score } from '../lib/score';
 import { settings } from '../lib/store';
 import { camera, fingersOn, type Finger } from '../vision/camera';
 import type { Mat3, Point } from '../vision/geometry';
+import { heatFor } from './heat';
 import { Grader, isRight, WaitGrader, type Judgement, type Verdict } from './grader';
 import { buildTargets, knownChords, type Mistake, type Target } from './judge';
 import { summarize, type Summary } from './summary';
@@ -79,6 +80,8 @@ export class Session {
   private recordStart = 0;
   private frames: ReplayFrame[] = [];
   private restarts = 0;
+  /** Notes and chords in one pass, which set how fast the flames grow. */
+  private notes = Infinity;
 
   // Read by React.
   version = 0;
@@ -154,6 +157,7 @@ export class Session {
     this.streak = this.bestStreak = this.tries = 0;
     this.finished = false;
     this.restarts++;
+    this.notes = Infinity;
     if (this.replay) URL.revokeObjectURL(this.replay.url);
     this.replay = null;
     this.running = true;
@@ -163,6 +167,7 @@ export class Session {
       return;
     }
     const range = options.range ?? { from: 0, to: score.length };
+    this.notes = this.targets.filter((t) => t.time >= range.from - 0.001 && t.time < range.to - 0.001).length;
     this.shown = range.from;
     synth().tone = toneFor(score);
 
@@ -387,7 +392,7 @@ export class Session {
   advance(now: number): number {
     const dt = Math.min(0.1, (now - this.lastDraw) / 1000);
     this.lastDraw = now;
-    const flames = Math.max(0, Math.min(1, (this.streak - 3) / 17));
+    const flames = heatFor(this.streak, this.notes);
     this.heat += (flames - this.heat) * Math.min(1, dt * (flames > this.heat ? 1.6 : 4));
     if (this.transport) {
       const ctx = audioContext();

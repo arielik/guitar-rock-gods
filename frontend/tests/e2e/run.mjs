@@ -161,7 +161,8 @@ try {
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(e.message));
-      page.on('console', (m) => m.type() === 'error' && !/40[34]|422/.test(m.text()) && errors.push(m.text()));
+      // MediaPipe writes its notices where errors go.
+      page.on('console', (m) => m.type() === 'error' && !/^INFO: |40[34]|422/.test(m.text()) && errors.push(m.text()));
       await page.addInitScript((s) => Object.entries(s).forEach(([k, v]) => localStorage.getItem(k) ?? localStorage.setItem(k, JSON.stringify(v))), settings('es'));
       await page.addInitScript(robot);
       try {

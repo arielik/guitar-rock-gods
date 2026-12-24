@@ -164,7 +164,17 @@ function paintCameraNeck(g: Ctx, s: Scene): void {
   const cam = s.camera!;
   const { session, layout } = s;
   if (!cam.neck || cam.lost) {
-    if (cam.lost) text(g, s.labels.neckLost, layout.w / 2, layout.tab.y - 40, `600 15px ${SANS}`, AMBER, 'center');
+    if (cam.lost) {
+      const y = layout.tab.y - 40;
+      g.font = `600 15px ${SANS}`;
+      const w = g.measureText(s.labels.neckLost).width + 28;
+      // On its own dark plate, or the flames swallow it.
+      g.fillStyle = 'rgba(6,9,14,.82)';
+      g.beginPath();
+      g.roundRect(layout.w / 2 - w / 2, y - 21, w, 32, 10);
+      g.fill();
+      text(g, s.labels.neckLost, layout.w / 2, y, `600 15px ${SANS}`, AMBER, 'center');
+    }
     return;
   }
   const at = (u: number, v: number) => toScreen(s, cam, apply(cam.neck!, u, v));

@@ -40,7 +40,7 @@ Si la Mac no te escucha: *Ajustes del Sistema > Privacidad y seguridad > Micróf
 - **Escucha** notas y acordes, y sabe si llegaste antes o después.
 - **Espera** a que suene la nota correcta, o te evalúa a tiempo a la velocidad que elijas.
 - **Mira** la mano que pisa para explicarte el error. La cámara nunca te marca una nota mal.
-- **Prende fuego** cuando venís bien. Y te deja ver la repetición.
+- **Prende fuego** cuando venís bien. Si mantenés la racha, te arden los ojos y saltan chispas. Y te deja ver la repetición.
 - **Pasa de YouTube a tablatura**: un borrador que corregís en el editor y exportás a la página, a texto o a MIDI. Con una guitarra sola y limpia anda bien. Con una banda completa hay que corregir bastante.
 
 El sonido y la imagen no salen de tu compu.
@@ -87,7 +87,7 @@ If the Mac cannot hear you: *System Settings > Privacy & Security > Microphone*.
 - **Listens** to notes and chords, and knows whether you were early or late.
 - **Waits** until the right note sounds, or grades you in time at the speed you choose.
 - **Watches** your fretting hand to explain a mistake. The camera never marks a note wrong.
-- **Catches fire** when you are on a streak, and shows you the replay.
+- **Catches fire** when you are on a streak. Keep it up and your eyes burn and sparks fly. It also shows you the replay.
 - **Turns YouTube into tab**: a draft that you correct in the editor and export to the site, to text or to MIDI. One clean guitar works well. A full band needs plenty of correcting.
 
 Sound and pictures never leave your computer.

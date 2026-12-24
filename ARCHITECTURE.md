@@ -50,6 +50,7 @@ Every threshold is in `DEFAULT_TUNING` (analyzer), `DEFAULT_WINDOWS` (grader) an
 
 - `tracker.ts` keeps the photo and finds small patches of the fretboard again in every frame. Everything is compared with the photo, so errors do not add up, and the neck is found again after the player gets up and sits down.
 - MediaPipe finds the hand in a crop around the neck, where it is bigger. The person's outline is only for the flames.
+- The eyes are only looked for while they burn, late in a streak. A face detector finds the face, then looks again in a crop around it. A full face mesh was tried and loses a player who looks at the neck.
 - All of it runs in a worker that skips frames when it is late. Sound never waits.
 - When the neck is lost, the page says so and carries on with sound.
 

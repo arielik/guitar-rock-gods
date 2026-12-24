@@ -2,7 +2,8 @@
  * Everything that looks at pixels: hands, the player's outline and the neck.
  * It takes one frame at a time. While it is busy the page skips frames, so sound is never held up.
  */
-import { FilesetResolver, HandLandmarker, ImageSegmenter } from '@mediapipe/tasks-vision';
+import { FaceDetector, FilesetResolver, HandLandmarker, ImageSegmenter, type Detection } from '@mediapipe/tasks-vision';
+import { eyesFrom, type Eyes } from './face';
 import { apply, invert, neckTransform, type Mat3, type Point } from './geometry';
 import { NeckTracker, type Gray } from './tracker';
 
@@ -11,6 +12,7 @@ export interface VisionRequest {
   bitmap: ImageBitmap;
   time: number;
   mask: boolean;
+  eyes: boolean;
 }
 
 export type VisionMessage =
@@ -30,6 +32,8 @@ export interface VisionResult {
   hands: Hand[];
   neck: { transform: Mat3; confidence: number; lost: boolean } | null;
   mask: { data: Uint8Array; width: number; height: number } | null;
+  /** Left out when nobody asked for the eyes. Null when no face was found. */
+  eyes?: Eyes | null;
   /** Milliseconds spent on this frame. */
   cost: number;
 }
@@ -39,6 +43,14 @@ export type VisionReply = VisionResult | { type: 'ready'; hands: boolean; mask: 
 const W = 640;
 let landmarker: HandLandmarker | null = null;
 let segmenter: ImageSegmenter | null = null;
+let detector: FaceDetector | null = null;
+/** The last face, in pixels of the frame. */
+let face: { x: number; y: number; size: number } | null = null;
+let faceCrop: OffscreenCanvasRenderingContext2D | null = null;
+const FACE_CROP = 256;
+/** Looks since the whole picture was last searched, and where the player stands in it. */
+let looks = 0;
+let middle = 0.5;
 const tracker = new NeckTracker();
 let wanted: { neck: Mat3; still: ImageBitmap } | null = null;
 let small: OffscreenCanvasRenderingContext2D | null = null;
@@ -70,6 +82,14 @@ async function init(base: string): Promise<void> {
     } catch (e) {
       if (delegate === 'CPU' && !landmarker) throw e;
     }
+  }
+  try {
+    reload();
+    detector = await FaceDetector.createFromOptions(files, {
+      baseOptions: { modelAssetPath: `${base}/models/face_detector.tflite`, delegate: 'CPU' }, runningMode: 'IMAGE', minDetectionConfidence: 0.4,
+    });
+  } catch {
+    // The eyes then stay as they are. Everything else works.
   }
 }
 
@@ -106,6 +126,39 @@ function findHands(bitmap: ImageBitmap, neck: Mat3 | null): Hand[] {
   return found.landmarks.map((l) => ({ points: l.map((p) => ({ x: (box.x + p.x * box.w) / width, y: (box.y + p.y * box.h) / height })) }));
 }
 
+/**
+ * The face is small in the whole picture, too small to say where the eyes are. So it is first found there,
+ * and then looked at again in a crop around it. While it is followed, the crop alone is enough.
+ */
+function findEyes(bitmap: ImageBitmap, hands: Hand[]): Eyes | null {
+  if (!detector) return null;
+  const { width, height } = bitmap;
+  // Fingers on a neck can pass for a face, so one over the player's middle is preferred, and the search is repeated.
+  if (++looks > 30) face = null;
+  if (!face) {
+    looks = 0;
+    const worth = (d: Detection) => d.categories[0].score - 1.2 * Math.abs((d.boundingBox!.originX + d.boundingBox!.width / 2) / width - middle);
+    const box = detector.detect(bitmap).detections.sort((a, b) => worth(b) - worth(a))[0]?.boundingBox;
+    if (!box) return null;
+    face = { x: box.originX + box.width / 2, y: box.originY + box.height / 2, size: box.width };
+  }
+  const side = face.size * 2.4;
+  const x0 = face.x - side / 2;
+  const y0 = face.y - side / 2;
+  const k = FACE_CROP / side;
+  faceCrop ??= new OffscreenCanvas(FACE_CROP, FACE_CROP).getContext('2d')!;
+  faceCrop.fillRect(0, 0, FACE_CROP, FACE_CROP);
+  faceCrop.drawImage(bitmap, -x0 * k, -y0 * k, width * k, height * k);
+  const found = detector.detect(faceCrop.canvas).detections.sort((a, b) => b.categories[0].score - a.categories[0].score)[0];
+  const box = found?.boundingBox;
+  face = null;
+  if (!box || found.categories[0].score < 0.5) return null;
+  const near = { x: x0 + (box.originX + box.width / 2) / k, y: y0 + (box.originY + box.height / 2) / k, size: box.width / k };
+  if (hands.some((h) => Math.hypot(h.points[9].x * width - near.x, h.points[9].y * height - near.y) < near.size * 0.5)) return null;
+  face = near;
+  return eyesFrom(found.keypoints.map((p) => ({ x: (x0 + p.x * side) / width, y: (y0 + p.y * side) / height })), near.size, bitmap);
+}
+
 function look(m: VisionRequest): void {
   const begin = performance.now();
   const { bitmap } = m;
@@ -131,13 +184,21 @@ function look(m: VisionRequest): void {
     if (c) {
       const f = c.getAsFloat32Array();
       const data = new Uint8Array(f.length);
-      for (let i = 0; i < f.length; i++) data[i] = f[i] * 255;
+      let sum = 0;
+      let across = 0;
+      for (let i = 0; i < f.length; i++) {
+        data[i] = f[i] * 255;
+        sum += f[i];
+        across += f[i] * (i % c.width);
+      }
+      if (sum > f.length * 0.02) middle = across / sum / c.width;
       mask = { data, width: c.width, height: c.height };
     }
     r.close();
   }
+  const eyes = m.eyes ? findEyes(bitmap, hands) : undefined;
   bitmap.close();
-  const reply: VisionResult = { type: 'result', time: m.time, hands, neck, mask, cost: performance.now() - begin };
+  const reply: VisionResult = { type: 'result', time: m.time, hands, neck, mask, eyes, cost: performance.now() - begin };
   self.postMessage(reply, mask ? { transfer: [mask.data.buffer] } : undefined);
 }
 

@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { audioContext, outputDelay } from '../audio/engine';
+import { superFor } from '../game/heat';
 import type { Session } from '../game/session';
 import { useText } from '../i18n';
 import { settings } from '../lib/store';
 import { GlStage, cover } from '../stage/gl';
 import { fretWindow, HandMemory, layoutFor, lensToVideo, paint, type Scene } from '../stage/paint';
 import { camera, fingersOn } from '../vision/camera';
+import { EyeFollower } from '../vision/face';
 import { apply } from '../vision/geometry';
 
 /** The full-screen picture: camera or drawn neck, flames, panels and tab. */
@@ -29,6 +31,8 @@ export function Stage({ session }: { session: Session }) {
     };
     let width = 0;
     let height = 0;
+    const eyes = new EyeFollower();
+    let last = 0;
     let lensU = 0.5;
     let frame = 0;
     const ratio = () => Math.min(2, devicePixelRatio || 1);
@@ -64,6 +68,10 @@ export function Stage({ session }: { session: Session }) {
         lensU += (Math.max(0.16, Math.min(1.2, mean)) - lensU) * 0.12;
       }
       const heat = flames && !still.matches ? session.heat : 0;
+      const dt = Math.min(0.1, (stamp - last) / 1000);
+      last = stamp;
+      camera.setEyes(live && heat > 0.4);
+      eyes.update(live ? camera.eyes : null, dt);
       const ends = shown ? [apply(shown, -0.22, 0.5), apply(shown, 1.7, 0.5)] : null;
       const k = glCanvas.height / height;
       const { neck: b, lens } = layout;
@@ -73,6 +81,8 @@ export function Stage({ session }: { session: Session }) {
         mask: live && camera.mask ? { ...camera.mask, version: camera.maskVersion } : null,
         mirrored: true,
         heat,
+        power: superFor(heat),
+        eyes: eyes.eyes && { ...eyes.eyes, presence: eyes.presence },
         dim: layout.narrow ? 0.5 : 1,
         neckLine: ends ? [ends[0].x, ends[0].y, ends[1].x, ends[1].y] : null,
         box: [b.x / width, b.y / height, (b.x + b.w) / width, (b.y + b.h) / height],
@@ -100,6 +110,7 @@ export function Stage({ session }: { session: Session }) {
     frame = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(frame);
+      camera.setEyes(false);
       watch.disconnect();
       gl?.dispose();
     };

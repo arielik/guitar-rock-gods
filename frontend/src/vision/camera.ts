@@ -1,4 +1,5 @@
 /** Camera stream plus the worker that looks at it. The page reads `latest` whenever it draws. */
+import type { Eyes } from './face';
 import type { Point } from './geometry';
 import { apply, fretAtU, invert, stringAtV, type Mat3 } from './geometry';
 import type { VisionMessage, VisionReply, VisionResult } from './vision.worker';
@@ -31,6 +32,7 @@ class Camera {
   private worker: Worker | null = null;
   private busy = false;
   private wantMask = false;
+  private wantEyes = false;
   private loop = 0;
   private lastSent = 0;
   private maskTurn = false;
@@ -39,6 +41,8 @@ class Camera {
   /** Kept from the last frame that had one, because the outline is only computed on every other frame. */
   mask: VisionResult['mask'] = null;
   maskVersion = 0;
+  /** The last look for the player's eyes, and when it was. */
+  eyes: { eyes: Eyes | null; time: number } | null = null;
   status: 'off' | 'loading' | 'ready' | 'failed' = 'off';
   readonly listeners = new Set<() => void>();
 
@@ -83,6 +87,7 @@ class Camera {
     this.stream = null;
     this.latest = null;
     this.mask = null;
+    this.eyes = null;
     this.changed();
   }
 
@@ -109,6 +114,12 @@ class Camera {
     if (!on) this.mask = null;
   }
 
+  /** The eyes are only looked for while something is drawn on them. */
+  setEyes(on: boolean): void {
+    this.wantEyes = on;
+    if (!on) this.eyes = null;
+  }
+
   private send(m: VisionMessage, transfer: Transferable[] = []): void {
     this.worker?.postMessage(m, transfer);
   }
@@ -125,6 +136,7 @@ class Camera {
         this.mask = m.mask;
         this.maskVersion++;
       }
+      if (m.eyes !== undefined && this.wantEyes) this.eyes = { eyes: m.eyes, time: m.time };
       return;
     }
     this.status = m.type === 'ready' ? 'ready' : 'failed';
@@ -141,7 +153,7 @@ class Camera {
     createImageBitmap(v).then(
       (bitmap) => {
         this.maskTurn = !this.maskTurn;
-        this.send({ type: 'frame', bitmap, time: now, mask: this.wantMask && this.maskTurn }, [bitmap]);
+        this.send({ type: 'frame', bitmap, time: now, mask: this.wantMask && this.maskTurn, eyes: this.wantEyes && !this.maskTurn }, [bitmap]);
       },
       () => {
         this.busy = false;
