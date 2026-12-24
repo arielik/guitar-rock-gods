@@ -9,3 +9,4 @@ frontend/dist/
 frontend/test-output/
 *.tsbuildinfo
 .vite/
+.venv-transcribe/

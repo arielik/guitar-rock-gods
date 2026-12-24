@@ -1,7 +1,7 @@
 /** Compares what was heard with what the score asks for. No clock here: only pitch. */
 import type { Peak } from '../audio/analyzer';
 import { hzToMidi, midiToHz } from '../lib/music';
-import { has, midiOf, type Note, type Score } from '../lib/score';
+import { barOf, has, midiOf, type Note, type Score } from '../lib/score';
 
 export interface Target {
   index: number;
@@ -211,14 +211,13 @@ export function buildTargets(score: Score): Target[] {
     if (g && g[0].startTime === n.startTime) g.push(n);
     else groups.push([n]);
   }
-  const barSeconds = (60 / score.bpm) * ((score.timeSignature[0] * 4) / score.timeSignature[1]);
   return groups.map((notes, index) => {
     const time = notes[0].startTime;
     const midis = notes.map((n) => midiOf(score, n));
     const name = score.chords?.find((c) => c.startTime <= time + 0.002 && time < c.startTime + c.duration - 0.002)?.name;
     return {
       index, time, notes, midis,
-      bar: Math.floor((time + 0.002) / barSeconds),
+      bar: barOf(score, time),
       chordName: notes.length > 1 ? (name ?? null) : null,
       muted: notes.every((n) => has(n, 'palmMute')),
       dead: notes.every((n) => has(n, 'deadNote')),

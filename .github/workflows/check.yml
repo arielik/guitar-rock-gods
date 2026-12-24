@@ -1,0 +1,47 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+  program:
+    # The Mac is where it has to work.
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv run --frozen --extra transcribe pytest -q
+  install:
+    # What a player does: install, start, and see the page answer.
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: ./setup.sh
+      - run: |
+          ./start.sh --no-browser &
+          for i in $(seq 1 40); do curl -sf http://localhost:8000/api/status && break; sleep 0.5; done
+          curl -sf http://localhost:8000/ | grep -q 'Guitar Rock Gods'
+          curl -sf -o /dev/null http://localhost:8000/vendor/models/hand_landmarker.task

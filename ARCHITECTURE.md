@@ -44,6 +44,33 @@ browser page (frontend/, built into web/)          Python server (backend/)
 
 Every threshold is in `DEFAULT_TUNING` (analyzer), `DEFAULT_WINDOWS` (grader) and the constants at the top of `judge.ts`.
 
+## Watching
+
+`frontend/src/vision/`. The player takes a photo and drags four corners onto the neck: nut and 12th fret, both edges. That gives a transform from neck to picture, and fret *n* lies at `2 * (1 - 2^(-n/12))` of the way to the 12th.
+
+- `tracker.ts` keeps the photo and finds small patches of the fretboard again in every frame. Everything is compared with the photo, so errors do not add up, and the neck is found again after the player gets up and sits down.
+- MediaPipe finds the hand in a crop around the neck, where it is bigger. The person's outline is only for the flames.
+- All of it runs in a worker that skips frames when it is late. Sound never waits.
+- When the neck is lost, the page says so and carries on with sound.
+
+## Stage
+
+`stage/gl.ts` draws the camera, the flames and the straightened magnifier on the graphics card. `stage/paint.ts` draws everything else on a canvas over it. Both read the `Session` (`game/session.ts`), which owns the transport and the grader. React only draws the panels around them.
+
+## From sound to tab
+
+`backend/grg/transcriber/`, in its own process and its own environment (`.venv-transcribe`), installed on first use.
+
+`download` (yt-dlp, only the sound) → `audio` (ffmpeg) → `stems` (Demucs, optional) → `notes` (Basic Pitch's network, our own note forming) → `timing` (pulse) → `fingering` (cheapest path of the hand) → `build` (score, with `confidence` on every note).
+
+- Only the video id is taken from the address, so nothing the player pastes reaches a command.
+- An overtone and a second string an octave up look the same to the network. Octaves are kept only inside chords.
+- Slow and fast count cannot be told apart by listening alone, so the editor has "half" and "double".
+
+## Server
+
+`backend/grg/app.py`. Listens on 127.0.0.1, and refuses requests whose `Host` or `Origin` is not this computer, so no web page can reach it. Saved tabs and jobs live in `workspace/`, which git ignores.
+
 ## Shared data
 
 `shared/` is a copy. The site repository owns it: see `shared/README.md`. The score format is `shared/score.schema.json`.

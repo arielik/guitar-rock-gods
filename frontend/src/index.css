@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-night: #07090d;
+  --color-panel: #10151d;
+  --color-raised: #18202b;
+  --color-edge: #263140;
+  --color-ink: #f2f6fa;
+  --color-soft: #a9b6c6;
+  --color-amber: #ffc24d;
+  --color-mint: #7cf5d6;
+  --color-bad: #ff7a7a;
+}
+
+html {
+  background: var(--color-night);
+  color: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 2px;
+}
+
+button,
+select,
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input[type='range'] {
+  accent-color: var(--color-amber);
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(8px) scale(0.97);
+    opacity: 0;
+  }
+}
+
+.pop {
+  animation: pop 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

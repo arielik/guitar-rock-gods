@@ -1,0 +1,422 @@
+{
+ "schemaVersion": "1.0",
+ "id": "offline-example",
+ "metadata": {
+  "title": {
+   "en": "First rock riff (draft)",
+   "es": "Primer riff de rock (borrador)"
+  },
+  "source": "transcription",
+  "license": "original"
+ },
+ "bpm": 160.0,
+ "timeSignature": [
+  4,
+  4
+ ],
+ "tuning": {
+  "name": "Standard E",
+  "midi": [
+   64,
+   59,
+   55,
+   50,
+   45,
+   40
+  ]
+ },
+ "length": 13.5,
+ "notes": [
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 0.0,
+   "duration": 0.242,
+   "confidence": 0.53,
+   "id": "n1"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 0.382,
+   "duration": 0.232,
+   "confidence": 0.57,
+   "id": "n2"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 0.753,
+   "duration": 0.244,
+   "confidence": 0.69,
+   "id": "n3"
+  },
+  {
+   "string": 6,
+   "fret": 3,
+   "startTime": 1.125,
+   "duration": 0.722,
+   "confidence": 0.81,
+   "finger": 1,
+   "id": "n4"
+  },
+  {
+   "string": 4,
+   "fret": 0,
+   "startTime": 1.125,
+   "duration": 0.757,
+   "confidence": 0.87,
+   "id": "n5"
+  },
+  {
+   "string": 1,
+   "fret": 7,
+   "startTime": 1.125,
+   "duration": 0.2,
+   "confidence": 0.51,
+   "finger": 4,
+   "id": "n6"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 1.871,
+   "duration": 0.22,
+   "confidence": 0.54,
+   "id": "n7"
+  },
+  {
+   "string": 3,
+   "fret": 4,
+   "startTime": 1.871,
+   "duration": 0.081,
+   "confidence": 0.58,
+   "finger": 2,
+   "id": "n8"
+  },
+  {
+   "string": 6,
+   "fret": 5,
+   "startTime": 2.254,
+   "duration": 0.723,
+   "confidence": 0.83,
+   "finger": 1,
+   "id": "n9"
+  },
+  {
+   "string": 5,
+   "fret": 7,
+   "startTime": 2.254,
+   "duration": 0.641,
+   "confidence": 0.75,
+   "finger": 2,
+   "id": "n10"
+  },
+  {
+   "string": 1,
+   "fret": 7,
+   "startTime": 2.254,
+   "duration": 0.22,
+   "confidence": 0.57,
+   "finger": 3,
+   "id": "n11"
+  },
+  {
+   "string": 5,
+   "fret": 7,
+   "startTime": 2.895,
+   "duration": 0.093,
+   "confidence": 0.58,
+   "finger": 3,
+   "id": "n12"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 2.988,
+   "duration": 0.267,
+   "confidence": 0.58,
+   "id": "n13"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 3.371,
+   "duration": 0.233,
+   "confidence": 0.7,
+   "id": "n14"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 3.755,
+   "duration": 0.243,
+   "confidence": 0.65,
+   "id": "n15"
+  },
+  {
+   "string": 6,
+   "fret": 3,
+   "startTime": 4.115,
+   "duration": 0.746,
+   "confidence": 0.8,
+   "finger": 1,
+   "id": "n16"
+  },
+  {
+   "string": 5,
+   "fret": 5,
+   "startTime": 4.115,
+   "duration": 0.746,
+   "confidence": 0.87,
+   "finger": 3,
+   "id": "n17"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 4.872,
+   "duration": 0.232,
+   "confidence": 0.65,
+   "id": "n18"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 5.255,
+   "duration": 0.743,
+   "confidence": 0.8,
+   "id": "n19"
+  },
+  {
+   "string": 5,
+   "fret": 2,
+   "startTime": 5.255,
+   "duration": 0.732,
+   "confidence": 0.85,
+   "finger": 1,
+   "id": "n20"
+  },
+  {
+   "string": 4,
+   "fret": 2,
+   "startTime": 5.255,
+   "duration": 0.186,
+   "confidence": 0.59,
+   "finger": 2,
+   "id": "n21"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 5.998,
+   "duration": 0.212,
+   "confidence": 0.56,
+   "id": "n22"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 6.373,
+   "duration": 0.232,
+   "confidence": 0.6,
+   "id": "n23"
+  },
+  {
+   "string": 4,
+   "fret": 2,
+   "startTime": 6.373,
+   "duration": 0.151,
+   "confidence": 0.66,
+   "finger": 1,
+   "id": "n24"
+  },
+  {
+   "string": 3,
+   "fret": 4,
+   "startTime": 6.373,
+   "duration": 0.093,
+   "confidence": 0.62,
+   "finger": 3,
+   "id": "n25"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 6.745,
+   "duration": 0.243,
+   "confidence": 0.55,
+   "id": "n26"
+  },
+  {
+   "string": 4,
+   "fret": 2,
+   "startTime": 6.745,
+   "duration": 0.116,
+   "confidence": 0.59,
+   "finger": 1,
+   "id": "n27"
+  },
+  {
+   "string": 3,
+   "fret": 4,
+   "startTime": 6.745,
+   "duration": 0.104,
+   "confidence": 0.62,
+   "finger": 3,
+   "id": "n28"
+  },
+  {
+   "string": 6,
+   "fret": 3,
+   "startTime": 7.128,
+   "duration": 0.711,
+   "confidence": 0.79,
+   "finger": 1,
+   "id": "n29"
+  },
+  {
+   "string": 4,
+   "fret": 0,
+   "startTime": 7.128,
+   "duration": 0.723,
+   "confidence": 0.8,
+   "id": "n30"
+  },
+  {
+   "string": 3,
+   "fret": 0,
+   "startTime": 7.128,
+   "duration": 0.139,
+   "confidence": 0.53,
+   "id": "n31"
+  },
+  {
+   "string": 2,
+   "fret": 3,
+   "startTime": 7.128,
+   "duration": 0.104,
+   "confidence": 0.66,
+   "finger": 2,
+   "id": "n32"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 7.874,
+   "duration": 0.232,
+   "confidence": 0.58,
+   "id": "n33"
+  },
+  {
+   "string": 5,
+   "fret": 0,
+   "startTime": 8.245,
+   "duration": 0.732,
+   "confidence": 0.82,
+   "id": "n34"
+  },
+  {
+   "string": 4,
+   "fret": 2,
+   "startTime": 8.245,
+   "duration": 0.767,
+   "confidence": 0.8,
+   "finger": 1,
+   "id": "n35"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 9.0,
+   "duration": 0.221,
+   "confidence": 0.54,
+   "id": "n36"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 9.371,
+   "duration": 0.271,
+   "confidence": 0.64,
+   "id": "n37"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 9.746,
+   "duration": 0.255,
+   "confidence": 0.68,
+   "id": "n38"
+  },
+  {
+   "string": 5,
+   "fret": 0,
+   "startTime": 10.118,
+   "duration": 0.754,
+   "confidence": 0.85,
+   "id": "n39"
+  },
+  {
+   "string": 4,
+   "fret": 2,
+   "startTime": 10.118,
+   "duration": 0.754,
+   "confidence": 0.85,
+   "finger": 1,
+   "id": "n40"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 10.872,
+   "duration": 0.247,
+   "confidence": 0.71,
+   "id": "n41"
+  },
+  {
+   "string": 4,
+   "fret": 2,
+   "startTime": 10.872,
+   "duration": 0.14,
+   "confidence": 0.66,
+   "finger": 1,
+   "id": "n42"
+  },
+  {
+   "string": 3,
+   "fret": 4,
+   "startTime": 10.872,
+   "duration": 0.06,
+   "confidence": 0.56,
+   "finger": 3,
+   "id": "n43"
+  },
+  {
+   "string": 6,
+   "fret": 0,
+   "startTime": 11.247,
+   "duration": 0.754,
+   "confidence": 0.76,
+   "id": "n44"
+  },
+  {
+   "string": 5,
+   "fret": 2,
+   "startTime": 11.247,
+   "duration": 0.801,
+   "confidence": 0.87,
+   "finger": 1,
+   "id": "n45"
+  },
+  {
+   "string": 1,
+   "fret": 4,
+   "startTime": 11.247,
+   "duration": 0.337,
+   "confidence": 0.51,
+   "finger": 3,
+   "id": "n46"
+  }
+ ]
+}

@@ -85,7 +85,7 @@ const EPS = 0.001;
 /** Same rules as shared/scripts/validate.mjs. A test keeps the two in agreement. */
 export function scoreErrors(value: unknown): string[] {
   if (!check(value)) return (check.errors ?? []).map((e) => `${e.instancePath || '/'} ${e.message}`);
-  const score = value as Score;
+  const score = value as unknown as Score;
   const errors: string[] = [];
   const ids = new Set<string>();
   const last: Record<number, Note> = {};
