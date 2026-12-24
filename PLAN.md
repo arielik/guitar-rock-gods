@@ -17,4 +17,6 @@ A step is done when its automated checks pass and its screens have been looked a
 
 ## Not checked yet
 
+Step 5 is built and works from a file, with and without separating the guitar. For a YouTube link, the address, the title and the sound's location were read from a real video, but the sound itself has not been downloaded: the machine it was built on cannot reach YouTube's media servers. Tick it after one link works on a player's computer.
+
 Only a real guitar, room and camera can check: that the thresholds suit the player's guitar and amp, that the timing feels fair, and that the camera sees the whole neck.
