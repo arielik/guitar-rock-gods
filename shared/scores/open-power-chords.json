@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0",
+  "id": "open-power-chords",
+  "metadata": {
+    "title": {
+      "en": "One-finger rock: E5, A5, D5",
+      "es": "Rock con un dedo: E5, A5, D5"
+    },
+    "description": {
+      "en": "Power chords with an open string: one finger is enough.",
+      "es": "Quintas con cuerda al aire: alcanza con un dedo."
+    },
+    "difficulty": 2,
+    "source": "exercise",
+    "license": "original"
+  },
+  "bpm": 70,
+  "timeSignature": [
+    4,
+    4
+  ],
+  "tuning": {
+    "name": "Standard E",
+    "midi": [
+      64,
+      59,
+      55,
+      50,
+      45,
+      40
+    ]
+  },
+  "length": 13.7143,
+  "chords": [
+    {
+      "name": "E5",
+      "startTime": 0,
+      "duration": 3.4286
+    },
+    {
+      "name": "A5",
+      "startTime": 3.4286,
+      "duration": 3.4286
+    },
+    {
+      "name": "D5",
+      "startTime": 6.8571,
+      "duration": 3.4286
+    },
+    {
+      "name": "E5",
+      "startTime": 10.2857,
+      "duration": 3.4286
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "string": 6,
+      "fret": 0,
+      "startTime": 0,
+      "duration": 1.7143,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n2",
+      "string": 5,
+      "fret": 2,
+      "startTime": 0,
+      "duration": 1.7143,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n3",
+      "string": 6,
+      "fret": 0,
+      "startTime": 1.7143,
+      "duration": 1.7143,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n4",
+      "string": 5,
+      "fret": 2,
+      "startTime": 1.7143,
+      "duration": 1.7143,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n5",
+      "string": 5,
+      "fret": 0,
+      "startTime": 3.4286,
+      "duration": 1.7143,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n6",
+      "string": 4,
+      "fret": 2,
+      "startTime": 3.4286,
+      "duration": 1.7143,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n7",
+      "string": 5,
+      "fret": 0,
+      "startTime": 5.1429,
+      "duration": 1.7143,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n8",
+      "string": 4,
+      "fret": 2,
+      "startTime": 5.1429,
+      "duration": 1.7143,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n9",
+      "string": 4,
+      "fret": 0,
+      "startTime": 6.8571,
+      "duration": 1.7143,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n10",
+      "string": 3,
+      "fret": 2,
+      "startTime": 6.8571,
+      "duration": 1.7143,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n11",
+      "string": 4,
+      "fret": 0,
+      "startTime": 8.5714,
+      "duration": 1.7143,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n12",
+      "string": 3,
+      "fret": 2,
+      "startTime": 8.5714,
+      "duration": 1.7143,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n13",
+      "string": 6,
+      "fret": 0,
+      "startTime": 10.2857,
+      "duration": 1.7143,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n14",
+      "string": 5,
+      "fret": 2,
+      "startTime": 10.2857,
+      "duration": 1.7143,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n15",
+      "string": 6,
+      "fret": 0,
+      "startTime": 12,
+      "duration": 1.7143,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n16",
+      "string": 5,
+      "fret": 2,
+      "startTime": 12,
+      "duration": 1.7143,
+      "finger": 1,
+      "pickDirection": "down"
+    }
+  ]
+}

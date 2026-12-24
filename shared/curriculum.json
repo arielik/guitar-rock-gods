@@ -1,0 +1,396 @@
+{
+  "version": "1.0",
+  "stages": [
+    {
+      "id": "before-the-first-note",
+      "title": {
+        "en": "Before the first note",
+        "es": "Antes de la primera nota"
+      },
+      "lessons": [
+        {
+          "id": "meet-the-guitar",
+          "title": {
+            "en": "Meet your guitar",
+            "es": "Conocé tu guitarra"
+          },
+          "goal": {
+            "en": "Name every part and know what it does to the sound.",
+            "es": "Nombrar cada parte y saber qué le hace al sonido."
+          },
+          "game": "none"
+        },
+        {
+          "id": "sit-hold-pick",
+          "title": {
+            "en": "Sit, hold, pick",
+            "es": "Sentate, agarrala, usá la púa"
+          },
+          "goal": {
+            "en": "Sit without tension and hold the pick so it does not fly away.",
+            "es": "Sentarte sin tensión y agarrar la púa para que no se te escape."
+          },
+          "game": "camera-check"
+        },
+        {
+          "id": "get-a-sound",
+          "title": {
+            "en": "Get a sound out of it",
+            "es": "Hacela sonar"
+          },
+          "goal": {
+            "en": "Connect guitar, amp or headphones, and let the Mac hear you.",
+            "es": "Conectar guitarra, equipo o auriculares, y que la Mac te escuche."
+          },
+          "game": "audio-check"
+        },
+        {
+          "id": "tune-up",
+          "title": {
+            "en": "Tune up",
+            "es": "Afiná"
+          },
+          "goal": {
+            "en": "Tune the six strings: E A D G B E.",
+            "es": "Afinar las seis cuerdas: Mi La Re Sol Si Mi."
+          },
+          "game": "tuner"
+        }
+      ]
+    },
+    {
+      "id": "first-sounds",
+      "title": {
+        "en": "First sounds",
+        "es": "Primeros sonidos"
+      },
+      "lessons": [
+        {
+          "id": "open-strings",
+          "title": {
+            "en": "Six open strings",
+            "es": "Las seis cuerdas al aire"
+          },
+          "goal": {
+            "en": "Hit the string you meant to hit.",
+            "es": "Pegarle a la cuerda que querías."
+          },
+          "game": "score",
+          "score": "open-strings",
+          "pass": {
+            "accuracy": 0.7,
+            "speed": 0.6
+          }
+        },
+        {
+          "id": "read-a-tab",
+          "title": {
+            "en": "Read a tab",
+            "es": "Leé una tablatura"
+          },
+          "goal": {
+            "en": "Turn six lines and some numbers into sound.",
+            "es": "Convertir seis líneas y unos números en sonido."
+          },
+          "game": "score",
+          "score": "string-finder",
+          "pass": {
+            "accuracy": 0.7,
+            "speed": 0.6
+          }
+        },
+        {
+          "id": "count-and-rest",
+          "title": {
+            "en": "Count, play, rest",
+            "es": "Contá, tocá, callá"
+          },
+          "goal": {
+            "en": "Keep a beat, and stop a string on purpose.",
+            "es": "Mantener el pulso y frenar una cuerda a propósito."
+          },
+          "game": "score",
+          "score": "count-and-rest",
+          "pass": {
+            "accuracy": 0.7,
+            "speed": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "the-fretting-hand",
+      "title": {
+        "en": "The fretting hand wakes up",
+        "es": "Se despierta la mano que pisa"
+      },
+      "lessons": [
+        {
+          "id": "first-frets",
+          "title": {
+            "en": "Your first fretted notes",
+            "es": "Tus primeras notas pisadas"
+          },
+          "goal": {
+            "en": "Press just behind the fret and get a clean note.",
+            "es": "Pisar justo detrás del traste y sacar una nota limpia."
+          },
+          "game": "score",
+          "score": "first-frets",
+          "pass": {
+            "accuracy": 0.7,
+            "speed": 0.6
+          }
+        },
+        {
+          "id": "ode-to-joy",
+          "title": {
+            "en": "Your first song",
+            "es": "Tu primera canción"
+          },
+          "goal": {
+            "en": "Play a melody people recognise.",
+            "es": "Tocar una melodía que cualquiera reconoce."
+          },
+          "game": "score",
+          "score": "ode-to-joy",
+          "pass": {
+            "accuracy": 0.7,
+            "speed": 0.6
+          }
+        },
+        {
+          "id": "alternate-picking",
+          "title": {
+            "en": "Down, up, down, up",
+            "es": "Abajo, arriba, abajo, arriba"
+          },
+          "goal": {
+            "en": "Even eighth notes with alternate picking.",
+            "es": "Corcheas parejas con púa alternada."
+          },
+          "game": "score",
+          "score": "open-string-alternate-picking",
+          "pass": {
+            "accuracy": 0.8,
+            "speed": 0.7
+          }
+        },
+        {
+          "id": "spider",
+          "title": {
+            "en": "The spider",
+            "es": "La arañita"
+          },
+          "goal": {
+            "en": "One finger per fret, without lifting the others too far.",
+            "es": "Un dedo por traste, sin levantar tanto los demás."
+          },
+          "game": "score",
+          "score": "spider-1234",
+          "pass": {
+            "accuracy": 0.8,
+            "speed": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "rock",
+      "title": {
+        "en": "Rock",
+        "es": "Rock"
+      },
+      "lessons": [
+        {
+          "id": "open-power-chords",
+          "title": {
+            "en": "One-finger rock",
+            "es": "Rock con un dedo"
+          },
+          "goal": {
+            "en": "Two strings at once, everything else quiet.",
+            "es": "Dos cuerdas juntas y todo lo demás callado."
+          },
+          "game": "score",
+          "score": "open-power-chords",
+          "pass": {
+            "accuracy": 0.8,
+            "speed": 0.7
+          }
+        },
+        {
+          "id": "movable-power-chords",
+          "title": {
+            "en": "Power chords on the move",
+            "es": "Quintas que se mueven"
+          },
+          "goal": {
+            "en": "Move one hand shape along the neck.",
+            "es": "Mover una sola forma por todo el mástil."
+          },
+          "game": "score",
+          "score": "movable-power-chords",
+          "pass": {
+            "accuracy": 0.8,
+            "speed": 0.7
+          }
+        },
+        {
+          "id": "palm-mute",
+          "title": {
+            "en": "Palm mute",
+            "es": "Palm mute"
+          },
+          "goal": {
+            "en": "Mute with the edge of the picking hand.",
+            "es": "Apagar las cuerdas con el canto de la mano de la púa."
+          },
+          "game": "score",
+          "score": "palm-mute-basics",
+          "pass": {
+            "accuracy": 0.8,
+            "speed": 0.7
+          }
+        },
+        {
+          "id": "first-rock-riff",
+          "title": {
+            "en": "Your first rock riff",
+            "es": "Tu primer riff de rock"
+          },
+          "goal": {
+            "en": "Join muted notes and power chords.",
+            "es": "Unir notas apagadas y quintas."
+          },
+          "game": "score",
+          "score": "first-rock-riff",
+          "pass": {
+            "accuracy": 0.8,
+            "speed": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "chords",
+      "title": {
+        "en": "Open chords",
+        "es": "Acordes abiertos"
+      },
+      "lessons": [
+        {
+          "id": "e-minor",
+          "title": {
+            "en": "Your first full chord",
+            "es": "Tu primer acorde completo"
+          },
+          "goal": {
+            "en": "Six strings ringing, none of them buzzing.",
+            "es": "Seis cuerdas sonando y ninguna trasteando."
+          },
+          "game": "score",
+          "score": "e-minor-chord",
+          "pass": {
+            "accuracy": 0.8,
+            "speed": 0.7
+          }
+        },
+        {
+          "id": "four-chords",
+          "title": {
+            "en": "Four chords: Em, G, D, C",
+            "es": "Cuatro acordes: Em, G, D, C"
+          },
+          "goal": {
+            "en": "Change chords without stopping the strumming hand.",
+            "es": "Cambiar de acorde sin frenar la mano que rasguea."
+          },
+          "game": "score",
+          "score": "em-g-d-c",
+          "pass": {
+            "accuracy": 0.8,
+            "speed": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "lead-and-metal",
+      "title": {
+        "en": "Lead and metal",
+        "es": "Punteo y metal"
+      },
+      "lessons": [
+        {
+          "id": "minor-pentatonic",
+          "title": {
+            "en": "The rock scale",
+            "es": "La escala del rock"
+          },
+          "goal": {
+            "en": "Learn the box that most rock solos use.",
+            "es": "Aprender la caja que usan casi todos los solos de rock."
+          },
+          "game": "score",
+          "score": "a-minor-pentatonic",
+          "pass": {
+            "accuracy": 0.8,
+            "speed": 0.7
+          }
+        },
+        {
+          "id": "starter-lick",
+          "title": {
+            "en": "Your first lick",
+            "es": "Tu primer lick"
+          },
+          "goal": {
+            "en": "Make the scale say something.",
+            "es": "Hacer que la escala diga algo."
+          },
+          "game": "score",
+          "score": "a-minor-starter-lick",
+          "pass": {
+            "accuracy": 0.8,
+            "speed": 0.7
+          }
+        },
+        {
+          "id": "metal-gallop",
+          "title": {
+            "en": "The metal gallop",
+            "es": "La cabalgata metalera"
+          },
+          "goal": {
+            "en": "Down, down-up, even and tight.",
+            "es": "Abajo, abajo-arriba, parejo y apretado."
+          },
+          "game": "score",
+          "score": "palm-muted-gallop",
+          "pass": {
+            "accuracy": 0.8,
+            "speed": 0.7
+          }
+        },
+        {
+          "id": "first-stage-song",
+          "title": {
+            "en": "The final boss",
+            "es": "El jefe final"
+          },
+          "goal": {
+            "en": "Play a whole song from start to finish.",
+            "es": "Tocar una canción entera, de principio a fin."
+          },
+          "game": "score",
+          "score": "first-stage-song",
+          "pass": {
+            "accuracy": 0.8,
+            "speed": 1
+          }
+        }
+      ]
+    }
+  ]
+}

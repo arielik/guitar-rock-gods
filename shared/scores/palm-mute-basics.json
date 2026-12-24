@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "1.0",
+  "id": "palm-mute-basics",
+  "metadata": {
+    "title": {
+      "en": "Palm mute: open and closed",
+      "es": "Palm mute: abierto y cerrado"
+    },
+    "description": {
+      "en": "One ringing bar, one muted bar. Hear the difference.",
+      "es": "Un compás que suena libre y uno apagado con la palma. Escuchá la diferencia."
+    },
+    "difficulty": 2,
+    "source": "exercise",
+    "license": "original"
+  },
+  "bpm": 70,
+  "timeSignature": [
+    4,
+    4
+  ],
+  "tuning": {
+    "name": "Standard E",
+    "midi": [
+      64,
+      59,
+      55,
+      50,
+      45,
+      40
+    ]
+  },
+  "length": 13.7143,
+  "notes": [
+    {
+      "id": "n1",
+      "string": 6,
+      "fret": 0,
+      "startTime": 0,
+      "duration": 0.8571,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n2",
+      "string": 6,
+      "fret": 0,
+      "startTime": 0.8571,
+      "duration": 0.8571,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n3",
+      "string": 6,
+      "fret": 0,
+      "startTime": 1.7143,
+      "duration": 0.8571,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n4",
+      "string": 6,
+      "fret": 0,
+      "startTime": 2.5714,
+      "duration": 0.8571,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n5",
+      "string": 6,
+      "fret": 0,
+      "startTime": 3.4286,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n6",
+      "string": 6,
+      "fret": 0,
+      "startTime": 3.8571,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n7",
+      "string": 6,
+      "fret": 0,
+      "startTime": 4.2857,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n8",
+      "string": 6,
+      "fret": 0,
+      "startTime": 4.7143,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n9",
+      "string": 6,
+      "fret": 0,
+      "startTime": 5.1429,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n10",
+      "string": 6,
+      "fret": 0,
+      "startTime": 5.5714,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n11",
+      "string": 6,
+      "fret": 0,
+      "startTime": 6,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n12",
+      "string": 6,
+      "fret": 0,
+      "startTime": 6.4286,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n13",
+      "string": 6,
+      "fret": 0,
+      "startTime": 6.8571,
+      "duration": 0.8571,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n14",
+      "string": 6,
+      "fret": 0,
+      "startTime": 7.7143,
+      "duration": 0.8571,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n15",
+      "string": 6,
+      "fret": 0,
+      "startTime": 8.5714,
+      "duration": 0.8571,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n16",
+      "string": 6,
+      "fret": 0,
+      "startTime": 9.4286,
+      "duration": 0.8571,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n17",
+      "string": 6,
+      "fret": 0,
+      "startTime": 10.2857,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n18",
+      "string": 6,
+      "fret": 0,
+      "startTime": 10.7143,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n19",
+      "string": 6,
+      "fret": 0,
+      "startTime": 11.1429,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n20",
+      "string": 6,
+      "fret": 0,
+      "startTime": 11.5714,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n21",
+      "string": 6,
+      "fret": 0,
+      "startTime": 12,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n22",
+      "string": 6,
+      "fret": 0,
+      "startTime": 12.4286,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n23",
+      "string": 6,
+      "fret": 0,
+      "startTime": 12.8571,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n24",
+      "string": 6,
+      "fret": 0,
+      "startTime": 13.2857,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    }
+  ]
+}

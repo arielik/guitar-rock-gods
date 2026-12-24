@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0",
+  "id": "first-frets",
+  "metadata": {
+    "title": {
+      "en": "Your first fretted notes",
+      "es": "Tus primeras notas pisadas"
+    },
+    "description": {
+      "en": "Open, 1st and 3rd fret on the thinnest string. Press just behind the fret.",
+      "es": "Al aire, traste 1 y traste 3 en la primera cuerda. Pisá justo detrás del traste."
+    },
+    "difficulty": 1,
+    "source": "exercise",
+    "license": "original"
+  },
+  "bpm": 60,
+  "timeSignature": [
+    4,
+    4
+  ],
+  "tuning": {
+    "name": "Standard E",
+    "midi": [
+      64,
+      59,
+      55,
+      50,
+      45,
+      40
+    ]
+  },
+  "length": 16,
+  "notes": [
+    {
+      "id": "n1",
+      "string": 1,
+      "fret": 0,
+      "startTime": 0,
+      "duration": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n2",
+      "string": 1,
+      "fret": 0,
+      "startTime": 1,
+      "duration": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n3",
+      "string": 1,
+      "fret": 1,
+      "startTime": 2,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n4",
+      "string": 1,
+      "fret": 1,
+      "startTime": 3,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n5",
+      "string": 1,
+      "fret": 3,
+      "startTime": 4,
+      "duration": 1,
+      "finger": 3,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n6",
+      "string": 1,
+      "fret": 3,
+      "startTime": 5,
+      "duration": 1,
+      "finger": 3,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n7",
+      "string": 1,
+      "fret": 1,
+      "startTime": 6,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n8",
+      "string": 1,
+      "fret": 1,
+      "startTime": 7,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n9",
+      "string": 1,
+      "fret": 0,
+      "startTime": 8,
+      "duration": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n10",
+      "string": 1,
+      "fret": 1,
+      "startTime": 9,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n11",
+      "string": 1,
+      "fret": 3,
+      "startTime": 10,
+      "duration": 1,
+      "finger": 3,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n12",
+      "string": 1,
+      "fret": 1,
+      "startTime": 11,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n13",
+      "string": 1,
+      "fret": 0,
+      "startTime": 12,
+      "duration": 4,
+      "pickDirection": "down"
+    }
+  ]
+}

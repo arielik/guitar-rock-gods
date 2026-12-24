@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.0",
+  "id": "a-minor-pentatonic",
+  "metadata": {
+    "title": {
+      "en": "The rock scale: A minor pentatonic",
+      "es": "La escala del rock: pentatónica menor de La"
+    },
+    "description": {
+      "en": "Up and down the box at the 5th fret.",
+      "es": "Subida y bajada por la caja del traste 5."
+    },
+    "difficulty": 3,
+    "source": "exercise",
+    "license": "original"
+  },
+  "bpm": 60,
+  "timeSignature": [
+    4,
+    4
+  ],
+  "tuning": {
+    "name": "Standard E",
+    "midi": [
+      64,
+      59,
+      55,
+      50,
+      45,
+      40
+    ]
+  },
+  "length": 24,
+  "notes": [
+    {
+      "id": "n1",
+      "string": 6,
+      "fret": 5,
+      "startTime": 0,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n2",
+      "string": 6,
+      "fret": 8,
+      "startTime": 1,
+      "duration": 1,
+      "finger": 4,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n3",
+      "string": 5,
+      "fret": 5,
+      "startTime": 2,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n4",
+      "string": 5,
+      "fret": 7,
+      "startTime": 3,
+      "duration": 1,
+      "finger": 3,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n5",
+      "string": 4,
+      "fret": 5,
+      "startTime": 4,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n6",
+      "string": 4,
+      "fret": 7,
+      "startTime": 5,
+      "duration": 1,
+      "finger": 3,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n7",
+      "string": 3,
+      "fret": 5,
+      "startTime": 6,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n8",
+      "string": 3,
+      "fret": 7,
+      "startTime": 7,
+      "duration": 1,
+      "finger": 3,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n9",
+      "string": 2,
+      "fret": 5,
+      "startTime": 8,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n10",
+      "string": 2,
+      "fret": 8,
+      "startTime": 9,
+      "duration": 1,
+      "finger": 4,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n11",
+      "string": 1,
+      "fret": 5,
+      "startTime": 10,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n12",
+      "string": 1,
+      "fret": 8,
+      "startTime": 11,
+      "duration": 1,
+      "finger": 4,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n13",
+      "string": 1,
+      "fret": 5,
+      "startTime": 12,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n14",
+      "string": 2,
+      "fret": 8,
+      "startTime": 13,
+      "duration": 1,
+      "finger": 4,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n15",
+      "string": 2,
+      "fret": 5,
+      "startTime": 14,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n16",
+      "string": 3,
+      "fret": 7,
+      "startTime": 15,
+      "duration": 1,
+      "finger": 3,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n17",
+      "string": 3,
+      "fret": 5,
+      "startTime": 16,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n18",
+      "string": 4,
+      "fret": 7,
+      "startTime": 17,
+      "duration": 1,
+      "finger": 3,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n19",
+      "string": 4,
+      "fret": 5,
+      "startTime": 18,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n20",
+      "string": 5,
+      "fret": 7,
+      "startTime": 19,
+      "duration": 1,
+      "finger": 3,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n21",
+      "string": 5,
+      "fret": 5,
+      "startTime": 20,
+      "duration": 1,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n22",
+      "string": 6,
+      "fret": 8,
+      "startTime": 21,
+      "duration": 1,
+      "finger": 4,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n23",
+      "string": 6,
+      "fret": 5,
+      "startTime": 22,
+      "duration": 2,
+      "finger": 1,
+      "pickDirection": "down"
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "schemaVersion": "1.0",
+  "id": "palm-muted-gallop",
+  "metadata": {
+    "title": {
+      "en": "The metal gallop",
+      "es": "La cabalgata metalera"
+    },
+    "description": {
+      "en": "One long, two short, all palm-muted on the low E: down, down-up.",
+      "es": "Una larga y dos cortas, con palm mute en la sexta: abajo, abajo-arriba."
+    },
+    "difficulty": 4,
+    "source": "exercise",
+    "license": "original"
+  },
+  "bpm": 70,
+  "timeSignature": [
+    4,
+    4
+  ],
+  "tuning": {
+    "name": "Standard E",
+    "midi": [
+      64,
+      59,
+      55,
+      50,
+      45,
+      40
+    ]
+  },
+  "length": 13.7143,
+  "notes": [
+    {
+      "id": "n1",
+      "string": 6,
+      "fret": 0,
+      "startTime": 0,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n2",
+      "string": 6,
+      "fret": 0,
+      "startTime": 0.4286,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n3",
+      "string": 6,
+      "fret": 0,
+      "startTime": 0.6429,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n4",
+      "string": 6,
+      "fret": 0,
+      "startTime": 0.8571,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n5",
+      "string": 6,
+      "fret": 0,
+      "startTime": 1.2857,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n6",
+      "string": 6,
+      "fret": 0,
+      "startTime": 1.5,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n7",
+      "string": 6,
+      "fret": 0,
+      "startTime": 1.7143,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n8",
+      "string": 6,
+      "fret": 0,
+      "startTime": 2.1429,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n9",
+      "string": 6,
+      "fret": 0,
+      "startTime": 2.3571,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n10",
+      "string": 6,
+      "fret": 0,
+      "startTime": 2.5714,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n11",
+      "string": 6,
+      "fret": 0,
+      "startTime": 3,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n12",
+      "string": 6,
+      "fret": 0,
+      "startTime": 3.2143,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n13",
+      "string": 6,
+      "fret": 0,
+      "startTime": 3.4286,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n14",
+      "string": 6,
+      "fret": 0,
+      "startTime": 3.8571,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n15",
+      "string": 6,
+      "fret": 0,
+      "startTime": 4.0714,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n16",
+      "string": 6,
+      "fret": 0,
+      "startTime": 4.2857,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n17",
+      "string": 6,
+      "fret": 0,
+      "startTime": 4.7143,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n18",
+      "string": 6,
+      "fret": 0,
+      "startTime": 4.9286,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n19",
+      "string": 6,
+      "fret": 0,
+      "startTime": 5.1429,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n20",
+      "string": 6,
+      "fret": 0,
+      "startTime": 5.5714,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n21",
+      "string": 6,
+      "fret": 0,
+      "startTime": 5.7857,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n22",
+      "string": 6,
+      "fret": 0,
+      "startTime": 6,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n23",
+      "string": 6,
+      "fret": 0,
+      "startTime": 6.4286,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n24",
+      "string": 6,
+      "fret": 0,
+      "startTime": 6.6429,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n25",
+      "string": 6,
+      "fret": 0,
+      "startTime": 6.8571,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n26",
+      "string": 6,
+      "fret": 0,
+      "startTime": 7.2857,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n27",
+      "string": 6,
+      "fret": 0,
+      "startTime": 7.5,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n28",
+      "string": 6,
+      "fret": 0,
+      "startTime": 7.7143,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n29",
+      "string": 6,
+      "fret": 0,
+      "startTime": 8.1429,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n30",
+      "string": 6,
+      "fret": 0,
+      "startTime": 8.3571,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n31",
+      "string": 6,
+      "fret": 0,
+      "startTime": 8.5714,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n32",
+      "string": 6,
+      "fret": 0,
+      "startTime": 9,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n33",
+      "string": 6,
+      "fret": 0,
+      "startTime": 9.2143,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n34",
+      "string": 6,
+      "fret": 0,
+      "startTime": 9.4286,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n35",
+      "string": 6,
+      "fret": 0,
+      "startTime": 9.8571,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n36",
+      "string": 6,
+      "fret": 0,
+      "startTime": 10.0714,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n37",
+      "string": 6,
+      "fret": 0,
+      "startTime": 10.2857,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n38",
+      "string": 6,
+      "fret": 0,
+      "startTime": 10.7143,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n39",
+      "string": 6,
+      "fret": 0,
+      "startTime": 10.9286,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n40",
+      "string": 6,
+      "fret": 0,
+      "startTime": 11.1429,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n41",
+      "string": 6,
+      "fret": 0,
+      "startTime": 11.5714,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n42",
+      "string": 6,
+      "fret": 0,
+      "startTime": 11.7857,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n43",
+      "string": 6,
+      "fret": 0,
+      "startTime": 12,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n44",
+      "string": 6,
+      "fret": 0,
+      "startTime": 12.4286,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n45",
+      "string": 6,
+      "fret": 0,
+      "startTime": 12.6429,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n46",
+      "string": 6,
+      "fret": 0,
+      "startTime": 12.8571,
+      "duration": 0.4286,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n47",
+      "string": 6,
+      "fret": 0,
+      "startTime": 13.2857,
+      "duration": 0.2143,
+      "pickDirection": "down",
+      "techniques": [
+        "palmMute"
+      ]
+    },
+    {
+      "id": "n48",
+      "string": 6,
+      "fret": 0,
+      "startTime": 13.5,
+      "duration": 0.2143,
+      "pickDirection": "up",
+      "techniques": [
+        "palmMute"
+      ]
+    }
+  ]
+}

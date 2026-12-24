@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.0",
+  "id": "a-minor-starter-lick",
+  "metadata": {
+    "title": {
+      "en": "Your first lick",
+      "es": "Tu primer lick"
+    },
+    "description": {
+      "en": "A question and an answer from the pentatonic, with a hammer-on and a pull-off.",
+      "es": "Una pregunta y una respuesta de la pentatónica, con un hammer-on y un pull-off."
+    },
+    "difficulty": 4,
+    "source": "exercise",
+    "license": "original"
+  },
+  "bpm": 70,
+  "timeSignature": [
+    4,
+    4
+  ],
+  "tuning": {
+    "name": "Standard E",
+    "midi": [
+      64,
+      59,
+      55,
+      50,
+      45,
+      40
+    ]
+  },
+  "length": 13.7143,
+  "sections": [
+    {
+      "id": "question",
+      "name": {
+        "en": "Question",
+        "es": "Pregunta"
+      },
+      "startTime": 0,
+      "endTime": 6.8571
+    },
+    {
+      "id": "answer",
+      "name": {
+        "en": "Answer",
+        "es": "Respuesta"
+      },
+      "startTime": 6.8571,
+      "endTime": 13.7143
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "string": 3,
+      "fret": 5,
+      "startTime": 0,
+      "duration": 0.4286,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n2",
+      "string": 3,
+      "fret": 7,
+      "startTime": 0.4286,
+      "duration": 0.4286,
+      "finger": 3,
+      "techniques": [
+        "hammerOn"
+      ]
+    },
+    {
+      "id": "n3",
+      "string": 2,
+      "fret": 5,
+      "startTime": 0.8571,
+      "duration": 0.8571,
+      "finger": 1,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n4",
+      "string": 2,
+      "fret": 8,
+      "startTime": 1.7143,
+      "duration": 0.8571,
+      "finger": 4,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n5",
+      "string": 2,
+      "fret": 5,
+      "startTime": 2.5714,
+      "duration": 0.8571,
+      "finger": 1,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n6",
+      "string": 3,
+      "fret": 7,
+      "startTime": 3.4286,
+      "duration": 2.5714,
+      "finger": 3,
+      "pickDirection": "down",
+      "techniques": [
+        "vibrato"
+      ]
+    },
+    {
+      "id": "n7",
+      "string": 2,
+      "fret": 8,
+      "startTime": 6.8571,
+      "duration": 0.4286,
+      "finger": 4,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n8",
+      "string": 2,
+      "fret": 5,
+      "startTime": 7.2857,
+      "duration": 0.4286,
+      "finger": 1,
+      "techniques": [
+        "pullOff"
+      ]
+    },
+    {
+      "id": "n9",
+      "string": 3,
+      "fret": 7,
+      "startTime": 7.7143,
+      "duration": 0.8571,
+      "finger": 3,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n10",
+      "string": 3,
+      "fret": 5,
+      "startTime": 8.5714,
+      "duration": 0.8571,
+      "finger": 1,
+      "pickDirection": "up"
+    },
+    {
+      "id": "n11",
+      "string": 4,
+      "fret": 7,
+      "startTime": 9.4286,
+      "duration": 0.8571,
+      "finger": 3,
+      "pickDirection": "down"
+    },
+    {
+      "id": "n12",
+      "string": 4,
+      "fret": 7,
+      "startTime": 10.2857,
+      "duration": 3.4286,
+      "finger": 3,
+      "pickDirection": "down",
+      "techniques": [
+        "vibrato"
+      ]
+    }
+  ]
+}

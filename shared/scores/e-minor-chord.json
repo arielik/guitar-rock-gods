@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "1.0",
+  "id": "e-minor-chord",
+  "metadata": {
+    "title": {
+      "en": "Your first full chord: Em",
+      "es": "Tu primer acorde completo: Em (Mi menor)"
+    },
+    "description": {
+      "en": "Two fingers, six strings. One slow strum per bar, then two.",
+      "es": "Dos dedos, seis cuerdas. Un rasguido lento por compás, después dos."
+    },
+    "difficulty": 2,
+    "source": "exercise",
+    "license": "original"
+  },
+  "bpm": 60,
+  "timeSignature": [
+    4,
+    4
+  ],
+  "tuning": {
+    "name": "Standard E",
+    "midi": [
+      64,
+      59,
+      55,
+      50,
+      45,
+      40
+    ]
+  },
+  "length": 16,
+  "chords": [
+    {
+      "name": "Em",
+      "startTime": 0,
+      "duration": 16
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "string": 6,
+      "fret": 0,
+      "startTime": 0,
+      "duration": 4,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n2",
+      "string": 5,
+      "fret": 2,
+      "startTime": 0,
+      "duration": 4,
+      "finger": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n3",
+      "string": 4,
+      "fret": 2,
+      "startTime": 0,
+      "duration": 4,
+      "finger": 3,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n4",
+      "string": 3,
+      "fret": 0,
+      "startTime": 0,
+      "duration": 4,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n5",
+      "string": 2,
+      "fret": 0,
+      "startTime": 0,
+      "duration": 4,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n6",
+      "string": 1,
+      "fret": 0,
+      "startTime": 0,
+      "duration": 4,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n7",
+      "string": 6,
+      "fret": 0,
+      "startTime": 4,
+      "duration": 4,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n8",
+      "string": 5,
+      "fret": 2,
+      "startTime": 4,
+      "duration": 4,
+      "finger": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n9",
+      "string": 4,
+      "fret": 2,
+      "startTime": 4,
+      "duration": 4,
+      "finger": 3,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n10",
+      "string": 3,
+      "fret": 0,
+      "startTime": 4,
+      "duration": 4,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n11",
+      "string": 2,
+      "fret": 0,
+      "startTime": 4,
+      "duration": 4,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n12",
+      "string": 1,
+      "fret": 0,
+      "startTime": 4,
+      "duration": 4,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n13",
+      "string": 6,
+      "fret": 0,
+      "startTime": 8,
+      "duration": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n14",
+      "string": 5,
+      "fret": 2,
+      "startTime": 8,
+      "duration": 2,
+      "finger": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n15",
+      "string": 4,
+      "fret": 2,
+      "startTime": 8,
+      "duration": 2,
+      "finger": 3,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n16",
+      "string": 3,
+      "fret": 0,
+      "startTime": 8,
+      "duration": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n17",
+      "string": 2,
+      "fret": 0,
+      "startTime": 8,
+      "duration": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n18",
+      "string": 1,
+      "fret": 0,
+      "startTime": 8,
+      "duration": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n19",
+      "string": 6,
+      "fret": 0,
+      "startTime": 10,
+      "duration": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n20",
+      "string": 5,
+      "fret": 2,
+      "startTime": 10,
+      "duration": 2,
+      "finger": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n21",
+      "string": 4,
+      "fret": 2,
+      "startTime": 10,
+      "duration": 2,
+      "finger": 3,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n22",
+      "string": 3,
+      "fret": 0,
+      "startTime": 10,
+      "duration": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n23",
+      "string": 2,
+      "fret": 0,
+      "startTime": 10,
+      "duration": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n24",
+      "string": 1,
+      "fret": 0,
+      "startTime": 10,
+      "duration": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n25",
+      "string": 6,
+      "fret": 0,
+      "startTime": 12,
+      "duration": 4,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n26",
+      "string": 5,
+      "fret": 2,
+      "startTime": 12,
+      "duration": 4,
+      "finger": 2,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n27",
+      "string": 4,
+      "fret": 2,
+      "startTime": 12,
+      "duration": 4,
+      "finger": 3,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n28",
+      "string": 3,
+      "fret": 0,
+      "startTime": 12,
+      "duration": 4,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n29",
+      "string": 2,
+      "fret": 0,
+      "startTime": 12,
+      "duration": 4,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    },
+    {
+      "id": "n30",
+      "string": 1,
+      "fret": 0,
+      "startTime": 12,
+      "duration": 4,
+      "pickDirection": "down",
+      "techniques": [
+        "letRing"
+      ]
+    }
+  ]
+}
